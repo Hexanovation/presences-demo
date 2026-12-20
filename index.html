@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Présences</title>
+<meta name="claude:search" content="Application mobile installable (PWA) de visites régulières à domicile par des intervenants vérifiés, pour les personnes âgées ou isolées. On y choisit une formule, réserve une visite découverte, suit les comptes rendus dans un espace famille et candidate comme intervenant. Style chaleureux corail, prune et jaune, navigation par onglets en bas comme une app.">
+<meta name="theme-color" content="#ff6b4a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Présences">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff7f2,#1d1020);--card:light-dark(#ffffff,#2a1830);--ink:light-dark(#2a1630,#fbeee8);--mute:light-dark(#6e5a70,#c9b4c6);--coral:#ff6b4a;--coral-d:light-dark(#e0502f,#ff8a6e);--plum:#2a1630;--sun:#ffc94a;--line:light-dark(#f0ddd4,#3e2747)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;padding-bottom:84px}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:900}
+h1{font-size:clamp(32px,7vw,50px)}h2{font-size:clamp(24px,5vw,34px)}h3{font-size:19px}
+p{margin:0 0 1em}
+a{color:var(--coral-d)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+button,.btn{font:inherit;font-weight:800;border:0;border-radius:14px;min-height:48px;padding:0 20px;cursor:pointer;background:var(--coral);color:#fff;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;gap:8px}
+button.ghost,.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+label{display:block;font-weight:700;margin:12px 0 6px;font-size:15px}
+.card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 1px 0 var(--line)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.note{font-size:13px;color:var(--mute)}
+.view{display:none;animation:in .25s ease}.view.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:root{--acc:var(--coral)}
+.ptype{display:flex;flex-direction:column}.ptype p{flex:1}
+.ptag{align-self:flex-start;font-size:13px;font-weight:800;border-radius:99px;padding:2px 12px;background:var(--plum);color:#fff;margin-bottom:10px}
+.pgain{font-size:22px;font-weight:900;color:var(--coral-d);line-height:1.15}
+.pwarn{border-left:5px solid var(--sun);padding:6px 0 6px 14px;margin:18px 0}
+.psim{margin-top:16px}.psimout{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));margin-top:16px}
+.psimout div,.kpi{background:var(--bg);border-radius:16px;padding:12px 14px}.psimout span,.kpi span{display:block;font-size:13px;color:var(--mute)}.psimout b,.kpi b{font-size:22px;font-weight:900}
+.kpis{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}.kpi.big{background:var(--sun);color:var(--plum)}.kpi.big span{color:var(--plum)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.chips button{min-height:44px;border-radius:99px;background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}.chips button[aria-pressed=true]{background:var(--plum);color:#fff;box-shadow:none}
+.pres{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));align-items:center;margin-top:18px;background:var(--bg);border-radius:18px;padding:16px}
+.pqr{background:#fff;border-radius:14px;padding:8px;max-width:220px}.pqr svg{display:block;width:100%;height:auto}
+.pcode{font-size:30px;font-weight:900;letter-spacing:.04em}.plink{font-size:13px;overflow-wrap:anywhere;color:var(--mute);margin:4px 0 0}
+.row{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.refb{display:none;background:var(--sun);color:var(--plum);font-weight:800;text-align:center;padding:8px 18px;font-size:14px}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--coral);color:#fff}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:60px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:21px;color:#fff;text-decoration:none}
+.logo svg{width:34px;height:34px}
+#installBtn{background:var(--plum);min-height:40px;font-size:14px;display:none}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#accueil"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="13" cy="11" r="5" fill="#2a1630"/><circle cx="27" cy="11" r="5" fill="#ffc94a"/><rect x="6" y="17" width="14" height="16" rx="7" fill="#2a1630"/><rect x="20" y="17" width="14" height="16" rx="7" fill="#ffc94a"/><rect x="3" y="25" width="34" height="5" rx="2.5" fill="#fff"/></svg>Présences</a>
+  <div style="display:flex;gap:10px;align-items:center"><a href="#partenaires" style="color:#fff;font-weight:800;font-size:15px">Partenaires</a><button id="installBtn" type="button">Installer l'app</button></div>
+</div></header>
+<div role="note" style="padding:10px 16px;text-align:center;background:#fff2c5;color:#422b00;font-weight:700">Prototype de test — données fictives, aucune réservation ou prestation réelle. N’inscrivez aucune donnée personnelle.</div>
+<div class="refb" id="refBanner"></div>
+
+<!-- ACCUEIL -->
+<style>
+.hero{background:var(--coral);color:#fff;padding:10px 0 36px}
+.hero .wrap{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:center}
+.hero p{font-size:18px;max-width:30em}
+.hero svg{width:100%;height:auto;max-height:340px}
+.hero .btn{background:var(--plum)}.hero .btn.ghost{color:#fff;box-shadow:inset 0 0 0 2px #ffffff88}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.offers{margin-top:-18px}
+.offer h3{font-size:24px}
+.offer .tag{display:inline-block;font-size:13px;font-weight:800;border-radius:99px;padding:3px 12px;margin-bottom:10px}
+.why{padding-block:36px}
+.why ol{list-style:none;padding:0;margin:0;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.why li{border-left:5px solid var(--sun);padding:4px 0 4px 14px}
+.why b{display:block;font-size:18px}
+.iosHint{display:none;margin-top:14px;background:var(--card);border-radius:14px;padding:14px}
+</style>
+<main>
+<section class="view" id="v-accueil">
+  <div class="hero"><div class="wrap">
+    <div>
+      <h1>Quelqu'un de confiance, chez votre proche.</h1>
+      <p>Vous ne pouvez pas être là chaque semaine ? Un intervenant vérifié rend visite à votre parent, toujours le même, et vous raconte comment ça s'est passé.</p>
+      <div class="cta"><a class="btn" href="#visites">Voir les formules</a><a class="btn ghost" href="#famille">Espace famille</a></div>
+    </div>
+    <svg viewBox="0 0 400 300" role="img" aria-label="Une intervenante prend le thé avec une personne âgée">
+      <line x1="200" y1="0" x2="200" y2="58" stroke="#2a1630" stroke-width="3"/>
+      <path d="M170 58h60l-12 26h-36z" fill="#ffc94a"/>
+      <ellipse cx="200" cy="96" rx="70" ry="14" fill="#ffe2a0" opacity=".35"/>
+      <circle cx="110" cy="128" r="28" fill="#2a1630"/>
+      <path d="M62 250c0-55 20-90 48-90s48 35 48 90z" fill="#2a1630"/>
+      <circle cx="290" cy="122" r="26" fill="#fff"/>
+      <path d="M244 250c0-55 20-92 46-92s46 37 46 92z" fill="#ffc94a"/>
+      <path d="M262 150q28 14 56 0" stroke="#2a1630" stroke-width="4" fill="none" opacity=".25"/>
+      <rect x="40" y="206" width="320" height="16" rx="8" fill="#fff"/>
+      <rect x="70" y="222" width="10" height="70" fill="#fff" opacity=".8"/><rect x="320" y="222" width="10" height="70" fill="#fff" opacity=".8"/>
+      <ellipse cx="160" cy="203" rx="26" ry="6" fill="#ffc94a"/><ellipse cx="245" cy="203" rx="26" ry="6" fill="#2a1630"/>
+      <rect x="196" y="176" width="8" height="28" rx="3" fill="#2a1630"/><path d="M200 166c-6 6-6 10 0 12 6-2 6-6 0-12z" fill="#ffc94a"/>
+    </svg>
+  </div></div>
+
+  <div class="wrap offers"><div class="grid">
+    <a class="card offer" href="#visites" style="text-decoration:none;color:inherit">
+      <span class="tag" style="background:var(--plum);color:#fff">Visites</span>
+      <h3>Quelqu'un passe, régulièrement</h3>
+      <p>Discuter, marcher, jouer, aider au numérique. Un compte rendu est envoyé à la famille après chaque visite.</p>
+      <b style="color:var(--coral-d)">Voir les formules →</b>
+    </a>
+    <a class="card offer" href="#rejoindre" style="text-decoration:none;color:inherit">
+      <span class="tag" style="background:var(--sun);color:var(--plum)">Intervenants</span>
+      <h3>Vous aimez écouter ?</h3>
+      <p>Rendez visite à des personnes près de chez vous, à des horaires que vous choisissez.</p>
+      <b style="color:var(--coral-d)">Devenir intervenant →</b>
+    </a>
+  </div></div>
+
+  <div class="wrap why">
+    <h2>Pourquoi nous faire confiance</h2>
+    <ol>
+      <li><b>Intervenants vérifiés</b>Casier judiciaire, entretien en personne, formation à l'écoute.</li>
+      <li><b>Toujours la même personne</b>Un lien se crée : on ne change pas d'intervenant à chaque fois.</li>
+      <li><b>Aucune affaire d'argent</b>Jamais de carte bancaire, d'espèces ni de procuration.</li>
+      <li><b>La famille est informée</b>Un compte rendu après chaque visite.</li>
+    </ol>
+    <p style="margin-top:22px"><a href="#partenaires">Commerçant ou commercial indépendant ? Devenez partenaire →</a></p>
+    <p>Et pour sortir, découvrez aussi <strong>EatTime</strong>, nos dîners entre inconnus près de chez vous, avec des tables intergénérationnelles.</p>
+    <div class="iosHint" id="iosHint"><b>Installer sur iPhone :</b> touchez le bouton Partager de Safari, puis « Sur l'écran d'accueil ».</div>
+  </div>
+</section>
+
+<!-- VISITES -->
+<style>
+.band{background:var(--plum);color:#fff;padding:30px 0 40px}
+.band p{color:#e9d7e6;max-width:36em}
+.plans{margin-top:-24px}
+.plan{display:flex;flex-direction:column;gap:6px;border:3px solid transparent}
+.plan.pop{border-color:var(--coral)}
+.plan .price{font-size:40px;font-weight:900;line-height:1}
+.plan .price small{font-size:16px;font-weight:700;color:var(--mute)}
+.plan ul{padding-left:18px;margin:8px 0 14px;flex:1}
+.plan button{width:100%}
+.steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));counter-reset:s;margin:10px 0 0;padding:0;list-style:none}
+.steps li{background:var(--card);border-radius:18px;padding:16px 16px 16px 60px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:16px;top:14px;width:32px;height:32px;border-radius:50%;background:var(--sun);color:var(--plum);font-weight:900;display:grid;place-items:center}
+.sec{padding-top:34px}
+.form2{display:grid;gap:0 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.form2 .full{grid-column:1/-1}
+.ok{display:none;background:var(--sun);color:var(--plum);border-radius:18px;padding:18px;font-weight:700;margin-top:14px}
+</style>
+<section class="view" id="v-visites">
+  <div class="band"><div class="wrap">
+    <h1>Les visites</h1>
+    <p>Une personne vérifiée rend visite à votre proche, toujours la même. Elle discute, l'accompagne en promenade, joue aux cartes, l'aide avec son téléphone, et vous raconte comment ça s'est passé.</p>
+  </div></div>
+  <div class="wrap plans">
+    <div class="grid" id="plans"></div>
+    <p class="note" style="margin-top:10px">Le prix dépend du tarif horaire de l'intervenant choisi, entre 20 et 32 €/h. Si l'intervenant est déclaré « services à la personne », la famille peut avoir droit à un crédit d'impôt (à confirmer). Tarifs d'exemple.</p>
+  </div>
+  <style>
+  .ints{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:10px}
+  .int .top2{display:flex;gap:14px;align-items:center;margin-bottom:10px}
+  .int .rate{margin-left:auto;font-size:22px;font-weight:900;color:var(--coral-d)}
+  .int .rate small{font-size:13px;color:var(--mute)}
+  .int button{width:100%;margin-top:12px}
+  </style>
+  <div class="wrap sec">
+    <h2>Choisissez votre intervenant</h2>
+    <p>Chaque intervenant est indépendant : il fixe son tarif et ses disponibilités, dans le barème de la plateforme.</p>
+    <div class="ints" id="ints"></div>
+    <p class="note" style="margin-top:10px">Profils d'exemple.</p>
+  </div>
+  <div class="wrap sec">
+    <h2>Comment ça marche</h2>
+    <ol class="steps">
+      <li><b>Vous nous appelez ou remplissez le formulaire.</b> On fait connaissance par téléphone.</li>
+      <li><b>Visite découverte offerte.</b> L'intervenant rencontre votre proche, si possible en votre présence.</li>
+      <li><b>Les visites commencent.</b> Même jour, même heure, même personne.</li>
+      <li><b>Vous recevez un compte rendu</b> après chaque visite, dans l'Espace famille.</li>
+    </ol>
+  </div>
+  <div class="wrap sec">
+    <div class="card">
+      <h2>Réserver la visite découverte</h2>
+      <form id="vForm" class="form2" novalidate>
+        <div><label for="vNom">Votre nom</label><input id="vNom" name="vNom" autocomplete="name" required></div>
+        <div><label for="vTel">Votre téléphone</label><input id="vTel" name="vTel" type="tel" autocomplete="tel" required></div>
+        <div><label for="vMail">Votre e-mail</label><input id="vMail" name="vMail" type="email" autocomplete="email"></div>
+        <div><label for="vProche">Prénom de votre proche</label><input id="vProche" name="vProche" required></div>
+        <div><label for="vVille">Ville de votre proche</label><input id="vVille" name="vVille" required></div>
+        <div><label for="vFormule">Formule envisagée</label><select id="vFormule" name="vFormule"></select></div>
+        <div><label for="vInterv">Intervenant souhaité</label><select id="vInterv" name="vInterv"></select></div>
+        <div class="full"><label for="vDispo">Jours et horaires qui conviendraient</label><input id="vDispo" name="vDispo" placeholder="Par exemple : mardi ou jeudi après-midi"></div>
+        <div class="full"><label for="vMsg">Ce qu'il ou elle aime (facultatif)</label><textarea id="vMsg" name="vMsg" rows="3" placeholder="Les mots croisés, le jardin, parler de son ancien métier…"></textarea></div>
+        <div class="full" style="margin-top:16px"><button type="submit">Envoyer ma demande</button></div>
+      </form>
+      <div class="ok" id="vOk"></div>
+    </div>
+  </div>
+  <div class="wrap sec" style="padding-bottom:30px">
+    <h2>Notre charte</h2>
+    <div class="grid" id="charte"></div>
+  </div>
+</section>
+
+<!-- FAMILLE -->
+<style>
+.next{background:var(--plum);color:#fff}
+.next .who{display:flex;gap:14px;align-items:center;margin-top:10px}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:20px;flex:none}
+.cr{display:grid;gap:14px;margin-top:14px}
+.cr article{background:var(--card);border-radius:18px;padding:18px;border-left:6px solid var(--coral)}
+.cr .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:var(--mute);margin-bottom:6px}
+.mood{display:inline-block;background:var(--sun);color:var(--plum);border-radius:99px;padding:1px 10px;font-weight:800;font-size:13px}
+</style>
+<section class="view" id="v-famille">
+  <div class="wrap" style="padding-top:26px">
+    <h1>Espace famille</h1>
+    <p class="note">Démonstration avec des données d'exemple.</p>
+    <div class="card next">
+      <div style="font-size:14px;opacity:.8">Prochaine visite chez Jeanne</div>
+      <div style="font-size:26px;font-weight:900">Mardi 5 janvier · 14 h 30</div>
+      <div class="who"><div class="av" style="background:var(--sun);color:var(--plum)">L</div><div><b>Léa</b><br><span style="opacity:.8">Son intervenante depuis octobre · 11 visites</span></div></div>
+    </div>
+    <h2 style="margin-top:28px">Comptes rendus</h2>
+    <div class="cr" id="crList"></div>
+    <p style="margin:24px 0"><a class="btn ghost" href="#visites">Changer de formule</a></p>
+  </div>
+</section>
+
+<!-- REJOINDRE -->
+<section class="view" id="v-rejoindre">
+  <div class="band"><div class="wrap">
+    <h1>Devenir intervenant</h1>
+    <p>Vous aimez écouter, vous êtes patient et fiable ? Devenez intervenant indépendant : vous choisissez votre tarif, vos horaires et les familles que vous acceptez.</p>
+  </div></div>
+  <div class="wrap sec" style="padding-bottom:30px">
+    <div class="grid">
+      <div style="display:grid;gap:16px;align-content:start">
+        <div class="card"><h3>Ce que nous demandons</h3><ul style="padding-left:18px;margin:0"><li>Un statut d'auto-entrepreneur, idéalement déclaré « services à la personne »</li><li>Un extrait de casier judiciaire vierge</li><li>Un entretien en personne</li><li>Le respect de la charte : jamais d'argent, de carte ni de procuration</li></ul></div>
+        <div class="card"><h3>Ce que vous décidez</h3><ul style="padding-left:18px;margin:0"><li>Votre tarif, entre 20 et 32 € de l'heure</li><li>Vos jours et vos horaires</li><li>Les demandes que vous acceptez ou refusez</li><li>Vous pouvez travailler pour d'autres clients</li></ul></div>
+      </div>
+      <div class="card">
+        <h3>Candidater</h3>
+        <form id="iForm" novalidate>
+          <label for="iNom">Nom et prénom</label><input id="iNom" name="iNom" autocomplete="name" required>
+          <label for="iTel">Téléphone</label><input id="iTel" name="iTel" type="tel" autocomplete="tel" required>
+          <label for="iVille">Ville</label><input id="iVille" name="iVille" required>
+          <label for="iTarif">Votre tarif horaire : <span id="iTarifV"></span></label><input id="iTarif" name="iTarif" type="range" min="20" max="32" step="1" value="24" style="padding:0;border:0;accent-color:var(--coral)">
+          <p class="note" id="iGain" style="margin:4px 0 0"></p>
+          <label for="iDispo">Disponibilités</label><input id="iDispo" name="iDispo" placeholder="Par exemple : mercredis et samedis">
+          <label for="iMotiv">En deux phrases, pourquoi vous ?</label><textarea id="iMotiv" name="iMotiv" rows="3"></textarea>
+          <label style="display:flex;gap:10px;align-items:center;font-weight:600"><input id="iCasier" name="iCasier" type="checkbox" style="width:22px;height:22px">Je peux fournir un extrait de casier judiciaire</label>
+          <div style="margin-top:14px"><button type="submit">Envoyer ma candidature</button></div>
+        </form>
+        <div class="ok" id="iOk"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- PARTENAIRES -->
+<section class="view" id="v-partenaires">
+  <div class="band"><div class="wrap">
+    <h1>Partenaires</h1>
+    <p>Commerces et commerciaux indépendants : faites connaître Présences autour de vous et touchez une commission sur chaque famille qui s'abonne grâce à vous.</p>
+  </div></div>
+  <div class="wrap sec" style="padding-bottom:30px" id="partnerApp"></div>
+</section>
+</main>
+
+<!-- NAV + MODAL -->
+<style>
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);z-index:10;padding-bottom:env(safe-area-inset-bottom)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 10px;font-size:12px;font-weight:800;color:var(--mute);text-decoration:none;min-height:60px;justify-content:center}
+.nav a svg{width:24px;height:24px}
+.nav a.on{color:var(--coral-d)}
+</style>
+<nav class="nav" aria-label="Navigation principale" id="nav"></nav>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY='presences-demo:v1';
+let store={demandes:[],resas:{},cands:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s)store=Object.assign(store,s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(store))}catch(e){}};
+
+/* Navigation */
+const NAV=[
+ ['accueil','Accueil','<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'],
+ ['visites','Visites','<circle cx="12" cy="7" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>'],
+ ['famille','Famille','<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>'],
+ ['rejoindre','Rejoindre','<circle cx="10" cy="8" r="4"/><path d="M3 21c0-4 3-7 7-7M18 14v7M14.5 17.5h7"/>']];
+$('nav').innerHTML=NAV.map(([id,l,p])=>`<a href="#${id}" data-v="${id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">${p}</svg>${l}</a>`).join('');
+const VIEWS=['accueil','visites','famille','rejoindre','partenaires'];
+function route(){
+  const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'accueil';
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
+  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('on',a.dataset.v===v));
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);route();
+
+/* Formules */
+const PLANS=[
+ {id:'presence',n:'Présence',h:2,u:'/mois',items:['1 visite de 2 h par mois','Toujours la même personne','Compte rendu à la famille']},
+ {id:'regulier',n:'Régulier',h:8,u:'/mois',pop:1,items:['1 visite de 2 h par semaine','Compte rendu avec photo','Sorties et promenades','Appel de suivi mensuel']},
+ {id:'mesure',n:'Sur mesure',u:'/heure',items:['Rendez-vous médicaux, courses','Aide au téléphone et à l\'ordinateur','Ponctuel ou régulier']}];
+const TMIN=20,TMAX=32,COMM=0.20;
+$('plans').innerHTML=PLANS.map(x=>`<div class="card plan${x.pop?' pop':''}">${x.pop?'<span class="mood" style="align-self:flex-start">Le plus choisi</span>':''}<h3>${x.n}</h3><div class="price">${x.h?'dès '+x.h*TMIN+' €':TMIN+' à '+TMAX+' €'}<small>${x.u}</small></div><ul>${x.items.map(i=>`<li>${i}</li>`).join('')}</ul><button type="button" data-plan="${x.id}"${x.pop?'':' class="ghost"'}>Choisir</button></div>`).join('');
+$('vFormule').innerHTML=PLANS.map(x=>`<option value="${x.id}">${x.n}</option>`).join('')+'<option value="?">Je ne sais pas encore</option>';
+$('vFormule').value='regulier';
+$('plans').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(!b)return;$('vFormule').value=b.dataset.plan;$('vForm').scrollIntoView({behavior:'smooth',block:'start'});$('vNom').focus({preventScroll:true})});
+
+/* Intervenants (exemples) */
+const INTS=[{id:'lea',n:'Léa',t:24,c:'#ffc94a',w:'Étudiante en psychologie',i:'Jeux de société · Numérique · Promenades',d:'Mardi et jeudi après-midi'},
+ {id:'karim',n:'Karim',t:22,c:'#2a1630',w:'Ancien éducateur sportif',i:'Marche · Sport à la télé · Petit bricolage',d:'Lundi, mercredi, samedi'},
+ {id:'martine',n:'Martine',t:28,c:'#ff6b4a',w:'Institutrice à la retraite',i:'Lecture · Cuisine · Mots croisés',d:'Tous les matins'}];
+$('ints').innerHTML=INTS.map(x=>`<div class="card int"><div class="top2"><div class="av" style="background:${x.c};color:${x.c==='#2a1630'?'#fff':'#2a1630'}">${x.n[0]}</div><div><b>${x.n}</b><br><span class="note">${x.w}</span></div><div class="rate">${x.t} €<small>/h</small></div></div><p style="margin:0 0 4px">${x.i}</p><p class="note" style="margin:0">Disponible : ${x.d}</p><button type="button" class="ghost" data-int="${x.id}">Choisir ${x.n}</button></div>`).join('');
+$('vInterv').innerHTML='<option value="">Laissez-nous choisir</option>'+INTS.map(x=>`<option value="${x.id}">${x.n} (${x.t} €/h)</option>`).join('');
+$('ints').addEventListener('click',e=>{const b=e.target.closest('[data-int]');if(!b)return;$('vInterv').value=b.dataset.int;$('vForm').scrollIntoView({behavior:'smooth',block:'start'})});
+
+/* Charte */
+const CHARTE=[['Vérifiés','Casier judiciaire, entretien et formation pour chaque intervenant.'],['Jamais d\'argent','Pas de carte bancaire, d\'espèces, de procuration ni de cadeau.'],['Transparence','Un compte rendu après chaque visite, accessible à la famille.'],['Sans engagement','Résiliable chaque mois, sans justification.']];
+$('charte').innerHTML=CHARTE.map(([t,d])=>`<div class="card"><h3>${t}</h3><p style="margin:0">${d}</p></div>`).join('');
+
+/* Formulaires */
+function check(form){let ok=true;form.querySelectorAll('[required]').forEach(i=>{const bad=!i.value.trim();i.style.borderColor=bad?'var(--coral)':'';if(bad&&ok){i.focus();ok=false}});return ok}
+$('vForm').addEventListener('submit',e=>{
+  e.preventDefault();if(!check(e.target))return;
+  const d={nom:$('vNom').value,proche:$('vProche').value,ville:$('vVille').value,formule:$('vFormule').value,intervenant:$('vInterv').value,ref:window.PARTNER_REF||null,date:new Date().toLocaleDateString('fr-FR')};
+  store.demandes.push(d);save();
+  $('vOk').style.display='block';
+  $('vOk').innerHTML=`Merci ${esc(d.nom)} ! Votre demande pour ${esc(d.proche)} à ${esc(d.ville)} est enregistrée. Nous vous rappelons sous 48 h pour organiser la visite découverte.<br><span class="note" style="color:inherit">Prototype : la demande reste sur cet appareil.</span>`;
+  e.target.reset();$('vFormule').value='regulier';$('vInterv').value='';
+});
+const gain=()=>{const t=+$('iTarif').value;$('iTarifV').textContent=t+' €/h';$('iGain').textContent='La famille paie '+t+' €/h. Vous touchez '+(t*(1-COMM)).toLocaleString('fr-FR',{maximumFractionDigits:2})+' €/h, la plateforme garde '+Math.round(COMM*100)+' %.'};
+$('iTarif').addEventListener('input',gain);gain();
+$('iForm').addEventListener('submit',e=>{
+  e.preventDefault();if(!check(e.target))return;
+  store.cands.push({nom:$('iNom').value,ville:$('iVille').value});save();
+  $('iOk').style.display='block';$('iOk').textContent=`Merci ${$('iNom').value} ! Nous vous contactons pour fixer un entretien.`;
+  e.target.reset();gain();
+});
+
+/* Espace famille (exemple) */
+const CR=[
+ {d:'Mardi 15 décembre',dur:'2 h',m:'Très en forme',t:'Promenade jusqu\'au marché de Noël. Jeanne m\'a raconté ses Noëls d\'enfance en Bretagne. Elle aimerait qu\'on fasse des sablés ensemble la prochaine fois.'},
+ {d:'Mardi 8 décembre',dur:'2 h',m:'Bonne humeur',t:'Partie de rami (elle a gagné deux fois). On a installé l\'appel vidéo sur sa tablette : elle a pu appeler son petit-fils.'},
+ {d:'Mardi 1er décembre',dur:'1 h 45',m:'Un peu fatiguée',t:'Visite au calme à la maison, on a regardé ses albums photo. Elle a mentionné un rhume, à surveiller.'}];
+$('crList').innerHTML=CR.map(c=>`<article><div class="meta"><b style="color:var(--ink)">${c.d}</b><span>${c.dur} avec Léa</span><span class="mood">${c.m}</span></div><p style="margin:0">${c.t}</p></article>`).join('');
+
+/* Installation PWA */
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('installBtn').style.display='inline-flex'});
+$('installBtn').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;$('installBtn').style.display='none'});
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(/iphone|ipad|ipod/i.test(navigator.userAgent)&&!standalone)$('iosHint').style.display='block';
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+}
+</script>
+<script>
+window.PARTNER_CFG={key:'presences-demo',
+ warn:"Médecins, pharmaciens, infirmiers et kinés : leur déontologie leur interdit d'être payés pour orienter un patient. Ils peuvent poser nos flyers, mais sans commission.",
+ types:[
+  {id:'commerce',short:'Commerce',tag:'QR code',name:'Commerce de proximité',desc:"Boulangerie, coiffeur, opticien, agence immobilière, résidence seniors : affichez votre QR code près de la caisse.",gain:'30 € par famille abonnée',when:'Versé après le 1er mois payé par la famille.',howto:"Imprimez le QR code en format A5 et posez-le près de la caisse, avec quelques flyers.",
+   demo:[['Scans du QR code',42],['Demandes de visite',9],['Familles abonnées',3],['Commissions dues',90,1]]},
+  {id:'commercial',short:'Commercial',tag:'Indépendant',name:'Commercial indépendant',desc:"Vous démarchez les familles, résidences seniors, mairies et commerces de votre secteur.",gain:'60 € par famille + 15 € par commerce recruté',when:'Famille : après 2 mois payés. Commerce : dès sa 1re famille abonnée.',howto:"Partagez votre lien ou votre QR code : chaque famille et chaque commerce inscrit avec votre code vous est attribué.",
+   demo:[['Familles signées',4],['Commerces recrutés',6],['Commerces actifs',3],['Commissions dues',285,1]]}],
+ simulator:{title:'Ce que rapporte une famille par mois',fields:[{id:'sH',label:'Heures de visite par mois',value:8},{id:'sT',label:'Tarif de l\'intervenant (€/h)',value:24}],
+  out:(v,eur)=>{const tot=v.sH*v.sT;return `<div><span>La famille paie</span><b>${eur(tot)}</b></div><div><span>L'intervenant touche</span><b>${eur(tot*0.8)}</b></div><div style="background:var(--sun);color:var(--plum)"><span style="color:var(--plum)">La plateforme garde (20 %)</span><b>${eur(tot*0.2)}</b></div>`}}};
+</script>
+<script src="qrcode.js"></script>
+<script src="partner.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
